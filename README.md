@@ -1,30 +1,53 @@
 # Elieje Nails
 
-Sistema de agendamento e gestão para serviços de manicure.
+Site de serviços e agendamento de manicure. Este repositório é público e contém só o frontend.
 
-Este repositório contém exclusivamente o frontend público, desenvolvido para publicação no GitHub Pages.
-
-## Arquitetura
-
-- Frontend: React, TypeScript, Vite e Tailwind CSS.
-- Hospedagem: GitHub Pages.
-- Backend gerenciado: Supabase (Edge Functions, PostgreSQL e Auth).
-- Pagamentos: Mercado Pago, integrados exclusivamente pelo backend.
-- Notificações administrativas: Telegram Bot API, acionada pelo backend.
-
-O backend e os segredos ficam no repositório privado [elieje-nails-core](https://github.com/Hermes-Ecaflip/elieje-nails-core).
-
-## Segurança
-
-- Nunca adicionar tokens, senhas, chaves privadas ou credenciais de pagamento neste repositório.
-- Somente configurações públicas do Supabase podem ser usadas no frontend.
-- Valores, disponibilidade e estado de pagamentos devem ser validados pelo backend.
-- Não confiar no retorno do navegador para confirmar pagamentos.
+- **Frontend:** React, TypeScript, Vite e Tailwind CSS
+- **Hospedagem:** Cloudflare Pages
+- **Backend:** Supabase, em repositório privado separado
 
 ## Desenvolvimento
 
-A estrutura da aplicação será adicionada durante a implementação. Consulte a documentação do repositório privado para instruções de integração e implantação do backend.
+Requer o Node.js indicado em `.node-version`.
 
-## Publicação
+```sh
+npm ci
+npm run dev
+```
 
-A publicação será automatizada por GitHub Actions para GitHub Pages após a configuração do workflow e das variáveis públicas necessárias.
+Sem um arquivo `.env`, o modo de desenvolvimento usa dados fictícios. Para ver dados e fotos reais, crie
+`local/previa.ts` exportando `site` no formato de `src/lib/site.ts`. A pasta `local/` fica fora do Git. Nenhum dos dois
+entra no build de produção.
+
+| Comando | Função |
+| --- | --- |
+| `npm run build:pages` | Lint, testes de unidade e build, como no Cloudflare |
+| `npm run test:e2e` | Testes de interface sobre o build de produção |
+| `npm run assets` | Gera os ícones a partir de `public/favicon.svg` |
+
+## Skills de design
+
+O projeto traz três skills do Claude Code em `.claude/skills/`, copiadas de repositórios públicos. Elas não entram no site.
+
+| Skill | Origem e versão | Uso |
+| --- | --- | --- |
+| `frontend-design` | `anthropics/skills`, commit `719bc4d` | Direção visual |
+| `hallmark` | `Nutlope/hallmark`, commit `04977e1`, sem os testes internos | Revisão contra aparência genérica |
+| `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill`, commit `c5bf3c9`, sem os testes internos | Consulta de usabilidade e acessibilidade |
+
+O hook e o gerador de imagens pago da Hallmark são opcionais e não estão ativos.
+
+## Situação
+
+Identidade visual, página inicial e catálogo estão prontos. O catálogo depende da função
+`public_site` do backend, prevista para a Fase 3. Até lá, o site publicado avisa que está em preparação.
+O agendamento online e o painel ainda não existem; o pedido, com serviços, dia e período preferidos, segue pelo WhatsApp.
+
+## Segurança
+
+Nunca adicione tokens, senhas ou chaves secretas. Toda variável `VITE_` é visível no site, e o build
+recusa chaves que não sejam publicáveis.
+
+## Documentação
+
+[Arquitetura](ARCHITECTURE.md), [publicação](DEPLOYMENT.md), [testes](TESTING.md) e [histórico](CHANGELOG.md).
