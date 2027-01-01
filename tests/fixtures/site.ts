@@ -17,6 +17,7 @@ export const site: Site = {
     cancellation_policy: 'Texto fictício. Cancelamentos e remarcações podem ser pedidos com até 24 horas de antecedência.\nO reembolso do sinal segue a política definida pela profissional.',
     max_services: 3,
   },
+  booking: null,
   services: [
     service(1, 'Manicure clássica', 'Cutilagem, lixamento e esmaltação tradicional.', 4500, 50),
     service(2, 'Esmaltação em gel', 'Cor com brilho e secagem imediata em cabine.', 8000, 75),
