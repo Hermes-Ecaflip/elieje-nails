@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LinkButton, Notice } from './components/ui'
 import { UpdateToast } from './components/update-toast'
+import { ReservationPage } from './features/booking/reservation-page'
 import { Home } from './features/home/home'
 
 function NotFound() {
@@ -12,11 +13,12 @@ function NotFound() {
   )
 }
 
+const path = window.location.pathname.replace(/\/+$/, '')
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemento #root ausente')
 createRoot(root).render(
   <StrictMode>
-    {window.location.pathname === '/' ? <Home /> : <NotFound />}
+    {path === '' ? <Home /> : path === '/reserva' ? <ReservationPage /> : <NotFound />}
     <UpdateToast />
   </StrictMode>,
 )

@@ -1,4 +1,5 @@
 import * as v from 'valibot'
+import { backend } from './backend'
 
 /**
  * Contrato da função `public_site()` do banco: tudo o que a página inicial mostra.
@@ -39,6 +40,12 @@ export const SiteSchema = v.object({
     cancellation_policy: optional(2000),
     max_services: v.pipe(v.number(), v.integer(), v.minValue(1)),
   }),
+  // `null`: reserva pelo site desligada no painel. Resta o pedido pelo WhatsApp.
+  booking: v.optional(v.nullable(v.object({
+    max_advance_days: v.pipe(v.number(), v.integer(), v.minValue(1)),
+    change_notice_hours: v.pipe(v.number(), v.integer(), v.minValue(0)),
+    payments: v.array(v.picklist(['full', 'deposit', 'in_person'])),
+  })), null),
   services: v.array(ServiceSchema),
   hours: v.array(v.object({ weekday: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(6)), opens: time, closes: time })),
   gallery: v.array(v.object({ id: v.pipe(v.string(), v.uuid()), image_url: httpsUrl, alt: text(200) })),
@@ -52,11 +59,8 @@ export class SiteError extends Error {
   constructor(readonly kind: SiteErrorKind, options?: ErrorOptions) { super(kind, options) }
 }
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
-
 export async function fetchSite(signal: AbortSignal): Promise<Site> {
-  if (!url || !key) {
+  if (!backend) {
     // Só em `npm run dev`: os dados reais de local/, se existirem, ou os fictícios. O build de produção elimina este trecho.
     if (import.meta.env.DEV) {
       const [local] = Object.values(import.meta.glob<{ site: Site }>('/local/previa.ts'))
@@ -67,9 +71,9 @@ export async function fetchSite(signal: AbortSignal): Promise<Site> {
   if (!navigator.onLine) throw new SiteError('offline')
   let response: Response
   try {
-    response = await fetch(`${url.replace(/\/+$/, '')}/rest/v1/rpc/public_site`, {
+    response = await fetch(`${backend.url}/rest/v1/rpc/public_site`, {
       method: 'POST',
-      headers: { apikey: key, 'Content-Type': 'application/json' },
+      headers: { apikey: backend.key, 'Content-Type': 'application/json' },
       body: '{}',
       cache: 'no-store',
       signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),

@@ -102,6 +102,24 @@
   .period[aria-pressed='true'] { border-color: var(--painted); }
   @media (hover: hover) { .day:enabled[aria-pressed='false']:hover { background: var(--deep-hover); } .period[aria-pressed='false']:hover { border-color: var(--on-deep); } }
 
+  .booking-online { gap: 2.5rem; }
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); gap: 0.6rem; margin-top: 1.4rem; }
+  .time { @apply font-display; min-height: 3.5rem; padding-left: 0.9rem; border: 1px solid var(--on-deep-muted); border-radius: 0.3rem 99rem 99rem 0.3rem; font-size: 1.9rem; line-height: 1; text-align: left; transition: background-color 0.25s, color 0.25s; }
+  .time[aria-pressed='true'] { background: var(--painted); border-color: var(--painted); color: var(--on-painted); }
+  @media (hover: hover) { .time[aria-pressed='false']:hover { border-color: var(--on-deep); background: var(--deep-hover); } }
+  .field { display: block; width: 100%; min-height: 3rem; padding: 0.5rem 0; border-bottom: 1px solid var(--on-deep-muted); background: none; font-size: 1.375rem; resize: vertical; }
+  .field:focus-visible { outline: none; border-color: var(--on-deep); box-shadow: 0 1px 0 var(--on-deep); }
+  .field[aria-invalid] { border-color: var(--champagne); }
+  .tick { flex: none; width: 1.75rem; height: 1.75rem; accent-color: var(--painted); }
+
+  /* ---- Página da reserva ---- */
+  .ticket { display: grid; gap: 3.5rem; padding: 3.5rem var(--edge) 6rem; }
+  .ticket-time { @apply font-display; width: fit-content; margin: 2rem 0 0 calc(-1 * var(--edge)); padding: 0.1em 0.55em 0.16em var(--edge); border-radius: 0 99rem 99rem 0; background: var(--painted); color: var(--on-painted); font-size: clamp(5.5rem, 4rem + 7vw, 11rem); line-height: 0.9; }
+  .ticket[data-active='false'] .ticket-time { background: none; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .confirm { width: min(34rem, 100% - 2 * var(--edge)); margin: auto; padding: 2.25rem; border-radius: 0.3rem; background: var(--bg); color: var(--ink); }
+  .confirm[open] { animation: fade-in 0.25s var(--ease-soft); }
+  .confirm::backdrop { background: rgb(27 18 16 / 0.6); }
+
   /* ---- Trabalhos ---- */
   .works { padding-top: 6rem; }
   .works-title { padding-inline: var(--edge); margin-bottom: 2rem; }
@@ -172,7 +190,12 @@
 
     .booking { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 5rem; padding-block: 8rem; }
     .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem 0.5rem; margin-inline: 0; padding-inline: 0; }
+    .month > :first-child { grid-column-start: var(--column); }
     .booking-order { align-self: end; }
+    /* Acompanha a rolagem: o horário e o pedido ficam à vista ao lado de qualquer semana. */
+    .booking-side { position: sticky; top: 1.5rem; align-self: start; padding-top: 1.5rem; }
+    .ticket { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 5rem; padding-block: 6rem 8rem; }
+    .ticket-details { padding-top: 0.5rem; }
     .visit-policy { grid-column: 9 / -1; }
   }
 }
