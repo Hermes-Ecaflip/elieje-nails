@@ -4,9 +4,11 @@ O Cloudflare lê este repositório e publica a cada envio. Não há token do Clo
 
 ## Criar o projeto (uma vez)
 
-1. Entre em [dash.cloudflare.com](https://dash.cloudflare.com) e abra **Workers & Pages**.
-2. Crie uma aplicação do tipo **Pages** e escolha conectar a um repositório Git.
-3. Autorize o aplicativo do Cloudflare **somente** no repositório `elieje-nails`. Não dê acesso ao `elieje-nails-core`.
+1. Entre em [dash.cloudflare.com](https://dash.cloudflare.com).
+2. Abra [a criação de um projeto Pages](https://dash.cloudflare.com/?to=/:account/pages/new/provider/github). O botão
+   **Criar aplicativo** do painel não oferece mais o Pages: ele cria um Worker.
+3. Conecte o GitHub com **Only select repositories** e marque **somente** `elieje-nails`. Não dê acesso ao
+   `elieje-nails-core`. O aplicativo oficial pede leitura e escrita nesse repositório, inclusive na administração dele.
 4. Preencha:
 
 | Campo | Valor |
@@ -23,7 +25,7 @@ A versão do Node vem de `.node-version`. Um projeto ligado ao Git não pode vir
 
 ## Variáveis
 
-Em **Settings > Variables and Secrets**, para *Production* e *Preview* separadamente:
+Em **Settings > Variables and Secrets** do projeto, para *Production* e *Preview* separadamente:
 
 | Variável | Quando | Valor |
 | --- | --- | --- |
