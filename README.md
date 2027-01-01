@@ -1,5 +1,7 @@
 # Elieje Nails
 
+**Site: [elieje-nails.pages.dev](https://elieje-nails.pages.dev)**
+
 Site de serviços e agendamento de manicure. Este repositório é público e contém só o frontend.
 
 - **Frontend:** React, TypeScript, Vite e Tailwind CSS
@@ -39,8 +41,8 @@ O hook e o gerador de imagens pago da Hallmark são opcionais e não estão ativ
 
 ## Situação
 
-Identidade visual, página inicial e catálogo estão prontos. O catálogo depende da função
-`public_site` do backend, prevista para a Fase 3. Até lá, o site publicado avisa que está em preparação.
+Identidade visual, página inicial e catálogo estão prontos. O catálogo depende do
+backend, que ainda não está ligado ao site. Até lá, o endereço publicado avisa que está em preparação.
 O agendamento online e o painel ainda não existem; o pedido, com serviços, dia e período preferidos, segue pelo WhatsApp.
 
 ## Segurança
