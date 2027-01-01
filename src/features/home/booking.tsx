@@ -10,7 +10,7 @@ type Period = (typeof PERIODS)[number]['id']
 
 /**
  * Pedido de horário. O dia é uma preferência, não uma reserva: quem confirma é a profissional, na conversa.
- * Os valores são informativos; o backend recalcula tudo quando a reserva on-line existir.
+ * Usado quando a reserva pelo site está desligada ou o serviço não tem preço e duração.
  */
 export function Booking({ business, hours, phone, services, sectionRef }: Props) {
   const days = useMemo(() => upcomingDays(hours, business.timezone, 14), [hours, business.timezone])

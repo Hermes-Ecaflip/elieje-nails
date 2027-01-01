@@ -41,9 +41,17 @@ A ordem da galeria decide o lugar de cada foto: a primeira é a capa, a segunda 
 demais formam o ensaio, que se repete a cada quatro. Sem fotos, a capa usa só o nome. Para a capa, a melhor foto é
 vertical, com pelo menos 1600 px de largura e a parte de cima calma, onde o "j" aparece.
 
-### Pedido de horário
+### Reserva pelo site
 
-O dia e o período são preferências enviadas pelo WhatsApp, não uma reserva. Serviço sem preço ou duração aparece
-"sob consulta", e o total só é mostrado quando todos os valores existem.
+Aparece quando `public_site` traz `booking` com pagamento no local. Dias e horários vêm de `available_days`; a reserva e a
+gestão passam pelas funções `booking` e `manage-booking`. O navegador não envia preço, duração nem situação.
+
+O link da reserva é `/reserva#código`. O código nasce no navegador e fica depois do `#`, parte que não vai a servidores de
+hospedagem nem ao cabeçalho `Referer`. Ele é a chave da reserva: quem tem o link pode remarcar e cancelar.
+
+### Pedido pelo WhatsApp
+
+Usado sem a reserva pelo site, ou com serviço sem preço ou duração. O dia e o período são preferências, não uma reserva.
+Serviço sem preço ou duração aparece "sob consulta", e o total só é mostrado quando todos os valores existem.
 
 As fontes são servidas pelo próprio site, sem requisições a terceiros.

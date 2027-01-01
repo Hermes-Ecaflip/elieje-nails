@@ -1,4 +1,5 @@
 import { test } from '@playwright/test'
+import { backend } from '../fixtures/backend'
 import { site } from '../fixtures/site'
 // Capturas para revisão visual. Uso: CAPTURAS=pasta npm run test:e2e -- capturas
 const dir = process.env.CAPTURAS
@@ -24,5 +25,23 @@ for (const theme of ['light', 'dark'] as const) {
     await page.locator('#agendar').scrollIntoViewIfNeeded()
     await page.locator('.day:enabled').nth(2).click()
     await page.screenshot({ path: `${dir}/${info.project.name}-${theme}-agendar.png` })
+  })
+  test(`captura da reserva ${theme}`, async ({ page }, info) => {
+    const shot = (name: string, target = page.locator('body')) => target.screenshot({ path: `${dir}/${info.project.name}-${theme}-${name}.png` })
+    await page.clock.setFixedTime(new Date('2027-01-01T11:00:00Z'))
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    await backend(page)
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Escolher Alongamento em gel' }).click()
+    await page.getByRole('button', { name: 'quinta-feira, 7 de janeiro' }).click()
+    await page.getByRole('button', { name: '14h', exact: true }).click()
+    await page.evaluate(() => document.fonts.ready)
+    await shot('reservar', page.locator('#agendar'))
+    await page.goto(`/reserva#${'a'.repeat(43)}`)
+    await page.locator('.ticket').waitFor()
+    await shot('reserva')
+    await page.getByRole('button', { name: 'Remarcar' }).click()
+    await page.locator('.day:enabled').first().waitFor()
+    await shot('remarcar')
   })
 }

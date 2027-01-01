@@ -13,6 +13,18 @@ export function phone(e164: string): string {
   return br ? `(${br[1]}) ${br[2]}-${br[3]}` : e164
 }
 
+/** Confere o formato antes de enviar. Quem decide e padroniza é o backend, com a mesma regra. */
+export function validPhone(value: string): boolean {
+  const raw = value.trim()
+  if (!/^\+?[\d\s().-]+$/.test(raw)) return false
+  let digits = raw.replace(/\D/g, '')
+  if (!raw.startsWith('+')) {
+    digits = digits.replace(/^0/, '')
+    if (!(digits.startsWith('55') && digits.length >= 12)) digits = `55${digits}`
+  }
+  return digits.startsWith('55') ? /^55[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(digits) : /^[1-9]\d{7,14}$/.test(digits)
+}
+
 /** Soma a escolha. Um valor ainda não informado deixa o total em aberto, em vez de errado. */
 export function totals(services: Service[]) {
   const sum = (values: (number | null)[]) => values.reduce((t, v) => (t === null || v === null ? null : t + v), 0 as number | null)

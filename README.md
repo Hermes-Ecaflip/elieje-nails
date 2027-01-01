@@ -43,7 +43,8 @@ O hook e o gerador de imagens pago da Hallmark são opcionais e não estão ativ
 
 Identidade visual, página inicial e catálogo estão prontos. O catálogo depende do
 backend, que ainda não está ligado ao site. Até lá, o endereço publicado avisa que está em preparação.
-O agendamento online e o painel ainda não existem; o pedido, com serviços, dia e período preferidos, segue pelo WhatsApp.
+A reserva pelo site está pronta, com pagamento no local, e aparece quando for ligada no banco. Enquanto isso, e para
+serviços sem preço, o pedido segue pelo WhatsApp. O painel e o pagamento online ainda não existem.
 
 ## Segurança
 

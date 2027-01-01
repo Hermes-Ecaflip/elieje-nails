@@ -3,6 +3,7 @@ import { Button, Notice } from '../../components/ui'
 import { weekdayIn, weekSchedule } from '../../lib/format'
 import type { SiteErrorKind } from '../../lib/site'
 import { useSite } from '../../lib/use-site'
+import { OnlineBooking } from '../booking/online-booking'
 import { About } from './about'
 import { Booking } from './booking'
 import { Catalog } from './catalog'
@@ -55,6 +56,10 @@ export function Home() {
   const { business, services, hours, gallery } = site
   const phone = business.phone_e164
   const chosen = services.filter((s) => selected.includes(s.id))
+  // Só o pagamento no local existe por enquanto. Serviço sem preço ou duração é combinado na conversa.
+  const rules = site.booking?.payments.includes('in_person') ? site.booking : null
+  const online = rules && chosen.every((s) => s.price_cents !== null && s.duration_min !== null) ? rules : null
+  const canSelect = !!phone || !!rules
   // A ordem da galeria é definida no painel: a 1ª foto é a capa, a 2ª acompanha os serviços, e as demais formam o ensaio.
   const [cover, companion, ...works] = gallery
   const shifts = weekSchedule(hours).find((d) => d.weekday === weekdayIn(business.timezone))?.shifts ?? []
@@ -70,15 +75,17 @@ export function Home() {
     <div {...page(business.name)} data-cover={!!cover}>
       <Cover business={business} photo={cover} slot={!!cover} today={today} nav={nav} />
       <main>
-        <Catalog services={services} photo={companion} selected={selected} limit={business.max_services} canSelect={!!phone}
+        <Catalog services={services} photo={companion} selected={selected} limit={business.max_services} canSelect={canSelect}
           onToggle={(id) => setSelected((ids) => ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id])} />
-        {phone && services.length > 0 && <Booking business={business} hours={hours} phone={phone} services={chosen} sectionRef={booking.ref} />}
+        {services.length > 0 && (online
+          ? <OnlineBooking business={business} rules={online} services={chosen} sectionRef={booking.ref} />
+          : phone && <Booking business={business} hours={hours} phone={phone} services={chosen} sectionRef={booking.ref} />)}
         <Works photos={works} />
         <About business={business} />
         <Visit business={business} hours={hours} />
       </main>
       <footer className="shell pt-6 pb-32 text-muted"><p>{business.name}</p></footer>
-      <Dock nav={nav} services={phone ? chosen : []} today={today} hidden={booking.visible} />
+      <Dock nav={nav} services={canSelect ? chosen : []} today={today} hidden={booking.visible} />
     </div>
   )
 }
