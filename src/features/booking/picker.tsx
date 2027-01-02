@@ -55,9 +55,10 @@ export function Calendar({ state }: { state: PickerState }) {
 
 function DayTimes({ day, slots, state }: { day: string; slots: string[]; state: PickerState }) {
   const box = useRef<HTMLDivElement>(null)
-  // Só rola se os horários estiverem fora da tela. As chaves importam: navegadores novos devolvem uma promessa aqui,
-  // e o React a trataria como função de limpeza.
-  useEffect(() => { box.current?.scrollIntoView({ block: 'nearest' }) }, [])
+  // Só rola se os horários estiverem fora da tela. Sem animação: se a página ainda estiver se movendo no toque,
+  // o navegador cancela a rolagem suave e os horários ficam escondidos. As chaves importam: navegadores novos
+  // devolvem uma promessa aqui, e o React a trataria como função de limpeza.
+  useEffect(() => { box.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' }) }, [])
   return (
     <div ref={box} className="fade-in mb-12 scroll-my-6">
       <h3 className="text-4xl leading-none first-letter:uppercase">{longDay(day)}</h3>
