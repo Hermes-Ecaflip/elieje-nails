@@ -49,6 +49,11 @@ gestão passam pelas funções `booking` e `manage-booking`. O navegador não en
 O link da reserva é `/reserva#código`. O código nasce no navegador e fica depois do `#`, parte que não vai a servidores de
 hospedagem nem ao cabeçalho `Referer`. Ele é a chave da reserva: quem tem o link pode remarcar e cancelar.
 
+### Privacidade
+
+`/privacidade` descreve o que o sistema faz de verdade, e abre mesmo sem o backend. Revise o texto junto com qualquer mudança
+em coleta, prazo ou destino dos dados. Pagamento pelo site e avisos por Telegram mudam os três.
+
 ### Pedido pelo WhatsApp
 
 Usado sem a reserva pelo site, ou com serviço sem preço ou duração. O dia e o período são preferências, não uma reserva.

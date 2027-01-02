@@ -125,6 +125,8 @@ export function OnlineBooking({ business, rules, services, sectionRef }: Props) 
               <div>
                 <Button type="submit" variant="light" className="w-full" disabled={sending}>{sending ? 'Reservando…' : 'Confirmar reserva'}</Button>
                 <p className="mt-4 text-on-deep-muted">Nome e telefone servem só para cuidar dos seus atendimentos.</p>
+                {/* Em outra aba, para não perder o que já foi preenchido. */}
+                <p><a className="link inline-flex min-h-11 items-center" href="/privacidade" target="_blank" rel="noopener">Como cuidamos dos seus dados</a></p>
               </div>
             </div>
           )}

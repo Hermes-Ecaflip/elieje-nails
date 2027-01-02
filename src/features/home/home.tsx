@@ -84,7 +84,10 @@ export function Home() {
         <About business={business} />
         <Visit business={business} hours={hours} />
       </main>
-      <footer className="shell pt-6 pb-32 text-muted"><p>{business.name}</p></footer>
+      <footer className="shell flex flex-wrap items-center gap-x-8 pt-6 pb-32 text-muted">
+        <p>{business.name}</p>
+        <a href="/privacidade" className="link inline-flex min-h-11 items-center">Privacidade</a>
+      </footer>
       <Dock nav={nav} services={canSelect ? chosen : []} today={today} hidden={booking.visible} />
     </div>
   )

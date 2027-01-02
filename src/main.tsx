@@ -4,6 +4,7 @@ import { LinkButton, Notice } from './components/ui'
 import { UpdateToast } from './components/update-toast'
 import { ReservationPage } from './features/booking/reservation-page'
 import { Home } from './features/home/home'
+import { PrivacyPage } from './features/privacy/privacy-page'
 
 function NotFound() {
   return (
@@ -18,7 +19,7 @@ const root = document.getElementById('root')
 if (!root) throw new Error('Elemento #root ausente')
 createRoot(root).render(
   <StrictMode>
-    {path === '' ? <Home /> : path === '/reserva' ? <ReservationPage /> : <NotFound />}
+    {path === '' ? <Home /> : path === '/reserva' ? <ReservationPage /> : path === '/privacidade' ? <PrivacyPage /> : <NotFound />}
     <UpdateToast />
   </StrictMode>,
 )
