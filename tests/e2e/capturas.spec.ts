@@ -43,5 +43,10 @@ for (const theme of ['light', 'dark'] as const) {
     await page.getByRole('button', { name: 'Remarcar' }).click()
     await page.locator('.day:enabled').first().waitFor()
     await shot('remarcar')
+    await page.goto('/privacidade')
+    await page.getByText('WhatsApp (61)').waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: `${dir}/${info.project.name}-${theme}-privacidade-topo.png` })
+    await shot('privacidade')
   })
 }

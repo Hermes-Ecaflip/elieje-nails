@@ -120,6 +120,11 @@
   .confirm[open] { animation: fade-in 0.25s var(--ease-soft); }
   .confirm::backdrop { background: rgb(27 18 16 / 0.6); }
 
+  /* ---- Privacidade ---- */
+  .privacy { display: grid; gap: 4rem; padding: 3.5rem var(--edge) 6rem; }
+  .privacy-text { display: grid; gap: 3.5rem; }
+  .privacy-topic { display: grid; gap: 1.25rem; max-width: 62ch; }
+
   /* ---- Trabalhos ---- */
   .works { padding-top: 6rem; }
   .works-title { padding-inline: var(--edge); margin-bottom: 2rem; }
@@ -196,6 +201,10 @@
     .booking-side { position: sticky; top: 1.5rem; align-self: start; padding-top: 1.5rem; }
     .ticket { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 5rem; padding-block: 6rem 8rem; }
     .ticket-details { padding-top: 0.5rem; }
+    .privacy { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 5rem; padding-block: 6rem 8rem; }
+    .privacy-head { position: sticky; top: 3rem; align-self: start; }
+    .privacy-head .title { font-size: clamp(5rem, 7.5vw, 8rem); }
+    .privacy-text { gap: 4.5rem; padding-top: 0.5rem; }
     .visit-policy { grid-column: 9 / -1; }
   }
 }
